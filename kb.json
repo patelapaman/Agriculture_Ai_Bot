@@ -1,0 +1,52 @@
+{
+  "wheat": {
+    "planting": "Wheat planting time: Oct-Nov in north India. Use certified seed and perform soil test before sowing.",
+    "fertilizer": "Recommended N-P-K: 120-60-40 kg/ha (split applications). Apply half of nitrogen as basal and rest in splits. Adjust by soil test.",
+    "pests": "Common pests: aphids, stem borer. Use pheromone traps and integrated pest management; consult local extension before pesticides."
+  },
+  "rice": {
+    "planting": "Rice is usually transplanted after nursery; timing varies by region (Kharif/Rabi). Maintain proper water level and healthy seedlings.",
+    "fertilizer": "Apply basal N and topdress according to growth stage (use soil test). Consider balanced NPK and micronutrients.",
+    "pests": "Watch for blast, brown spot, and stem borer. Maintain field sanitation and recommended spacing."
+  },
+  "maize": {
+    "planting": "Sowing time: Kharif or rabi depending on region. Use good spacing (60x20 cm).",
+    "fertilizer": "Recommended N-P-K: 150-75-50 kg/ha (example). Split nitrogen applications at sowing and knee-high stage.",
+    "pests": "Fall armyworm and stem borer can affect maize; monitor regularly and use biocontrol when possible."
+  },
+  "cotton": {
+    "planting": "Plant in well-prepared seedbed; recommended sowing time depends on region—consult local guidelines.",
+    "fertilizer": "Apply NPK as per soil test; commonly around 120-60-60 kg/ha with split doses.",
+    "pests": "Bollworms and sucking pests are common. Use integrated pest management and Bt-hybrid seeds where appropriate."
+  },
+  "tomato": {
+    "planting": "Tomato transplanting after 4-6 weeks in nursery. Ensure drip irrigation for best yields.",
+    "fertilizer": "Apply balanced NPK and regular micronutrients; use organic manure as basal.",
+    "pests": "Watch for aphids, whiteflies, and fungal diseases like blight. Use neem-based sprays and remove infected plants."
+  },
+  "potato": {
+    "planting": "Plant certified seed tubers at recommended spacing (60x20 cm). Planting season varies by region.",
+    "fertilizer": "Apply higher potash (K) for tuber development. Follow local extension recommendations.",
+    "pests": "Late blight is a primary disease; practice crop rotation and use resistant varieties."
+  },
+  "sugarcane": {
+    "planting": "Use healthy setts and proper trenching; planting months depend on local climate.",
+    "fertilizer": "Apply balanced NPK and organic matter; split nitrogen according to growth.",
+    "pests": "White grub and top borer can be issues. Maintain field hygiene and biological controls."
+  },
+  "groundnut": {
+    "planting": "Sow in well-drained soils. Optimal sowing time varies regionally.",
+    "fertilizer": "Groundnut fixes nitrogen, but still needs P and K based on soil test.",
+    "pests": "Leaf miner and aphids are common; practice integrated pest management."
+  },
+  "soybean": {
+    "planting": "Sow early in the season for best yields. Use rhizobium inoculant for better nodulation.",
+    "fertilizer": "Apply phosphorus and potash as required; nitrogen typically not needed if inoculated.",
+    "pests": "Stem fly and pod borers can affect yields; monitor and use recommended controls."
+  },
+  "chili": {
+    "planting": "Transplant seedlings when they have 4-6 true leaves. Use raised beds for good drainage.",
+    "fertilizer": "Use balanced NPK; apply calcium and boron as required to avoid blossom end rot.",
+    "pests": "Thrips and fruit borer are common. Use pheromone traps and recommended IPM."
+  }
+}

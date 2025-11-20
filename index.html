@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>Agriculture Chatbot (Local)</title>
+    <style>
+      body{font-family:system-ui,Arial;max-width:900px;margin:24px auto;padding:10px}
+      #chat{border:1px solid #ddd;padding:12px;height:430px;overflow:auto;background:#fafafa}
+      .msg{margin:8px 0}
+      .user{color:#0b62d0}
+      .bot{color:#111}
+      #inputRow{margin-top:12px;display:flex;gap:8px}
+      input{flex:1;padding:8px}
+      button{padding:8px 12px}
+      .controls{margin-top:10px}
+    </style>
+  </head>
+  <body>
+    <h2>Agriculture Chatbot (Local)</h2>
+    <div id="chat"></div>
+    <div id="inputRow">
+      <input id="q" placeholder="Type your question (e.g., 'what fertilizer for wheat?')" />
+      <button onclick="send()">Send</button>
+    </div>
+    <div class="controls">
+      <button onclick="exportPDF()">Download last answer as PDF</button>
+    </div>
+    <script>
+      const chat = document.getElementById('chat');
+      let lastQA = {question:'', answer:''};
+      function append(who, text){
+        const d = document.createElement('div');
+        d.className = 'msg '+(who==='user'?'user':'bot');
+        d.innerHTML = '<strong>'+(who==='user'?'You':'Bot')+':</strong> '+text;
+        chat.appendChild(d);
+        chat.scrollTop = chat.scrollHeight;
+      }
+      async function send(){
+        const q = document.getElementById('q');
+        if(!q.value.trim()) return;
+        append('user', q.value);
+        const res = await fetch('/chat', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({text:q.value})
+        });
+        const j = await res.json();
+        append('bot', j.reply.replace(/\n/g,'<br/>'));
+        lastQA.question = q.value;
+        lastQA.answer = j.reply;
+        q.value='';
+        q.focus();
+      }
+      async function exportPDF(){
+        if(!lastQA.question) { alert('No Q&A to export yet.'); return; }
+        const res = await fetch('/export_pdf', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(lastQA)
+        });
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'agri_answer.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      append('bot','Hello — ask about planting, fertilizer, pests, or market price. Example: "what fertilizer for wheat?"');
+    </script>
+  </body>
+</html>

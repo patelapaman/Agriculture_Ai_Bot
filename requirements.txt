@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+requests
+spacy
+jinja2
+python-multipart
+reportlab
+pypdf
+aiofiles
+gunicorn
